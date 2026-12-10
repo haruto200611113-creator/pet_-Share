@@ -174,13 +174,15 @@ function displayUserData() {
         );
 
 
-    if (likeCount) {
+  if (
+    likeCount &&
+    likeCount.dataset.serverRendered !== "true"
+) {
 
-        likeCount.textContent =
-            userData.likeCount || 0;
+    likeCount.textContent =
+        userData.likeCount || 0;
 
-    }
-
+}
 
 
     // ====================================

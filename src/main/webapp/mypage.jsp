@@ -25,13 +25,20 @@
 
     PetDAO petDAO = new PetDAO();
 
-    // 自分のペット全体の累計いいね数
-    int totalLikeCount =
-        petDAO.getAccountLikeCount(loginUser.getAccountId());
+// 自分のペット全体の累計いいね数
+int totalLikeCount =
+    petDAO.getAccountLikeCount(loginUser.getAccountId());
 
-    // 自分が登録しているペット一覧
-    List<Pet> myPets =
-        petDAO.findByAccountId(loginUser.getAccountId());
+// 自分が登録しているペット一覧
+List<Pet> myPets =
+    petDAO.findByAccountId(loginUser.getAccountId());
+
+// 自分がいいねしたペット一覧
+List<Pet> likedPets =
+    petDAO.findLikedPets(loginUser.getAccountId());
+
+// いいねしたペットの件数
+int likedPetCount = likedPets.size();
     // シェア設定結果
     String shareSuccess =
         request.getParameter("shareSuccess");
@@ -809,10 +816,12 @@
                     いいねしたペット
                 </span>
 
-                <strong id="likeCount">
-                    0
-                </strong>
-
+                <strong
+    id="likeCount"
+    data-server-rendered="true"
+>
+    <%= likedPetCount %>
+</strong>
                 <span class="unit">
                     件
                 </span>
