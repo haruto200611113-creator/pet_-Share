@@ -613,6 +613,7 @@ body {
 
 }
 
+
 /* =========================
    登録情報
 ========================= */
@@ -665,6 +666,8 @@ body {
         font-size: 14px;
     }
 }
+
+
 /* ========================================
    プロフィール画像
 ======================================== */
@@ -683,6 +686,8 @@ body {
 
     display: none;
 }
+
+
 .share-error-message {
     position: fixed;
     top: 50%;
@@ -706,6 +711,8 @@ body {
 
     text-align: center;
 }
+
+
 /* ========================================
    完了メッセージ
 ======================================== */
@@ -734,6 +741,7 @@ body {
 
     animation: messageFadeIn 0.2s ease;
 }
+
 
 /* ========================================
    エラーメッセージ
@@ -764,6 +772,7 @@ body {
     animation: messageFadeIn 0.2s ease;
 }
 
+
 @keyframes messageFadeIn {
 
     from {
@@ -780,6 +789,8 @@ body {
             scale(1);
     }
 }
+
+
 /* ====================================
    自己紹介カード
 ==================================== */
@@ -800,4 +811,83 @@ body {
     color: #555555;
     white-space: pre-wrap;
     overflow-wrap: break-word;
+}
+
+
+/* ========================================
+   累計獲得いいね数
+======================================== */
+
+.cumulative-like-card {
+    cursor: default;
+}
+
+.cumulative-like-card:hover {
+    transform: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ========================================
+   ペット別いいね数
+======================================== */
+
+.pet-like-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pet-like-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.pet-like-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.pet-like-count {
+    flex-shrink: 0;
+    color: #d66b75;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.pet-like-count strong {
+    margin: 0 3px;
+    font-size: 20px;
+}
+
+.pet-like-empty {
+    padding: 25px;
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+    color: #888;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .pet-like-card {
+        padding: 16px;
+    }
+
+    .pet-like-name {
+        font-size: 14px;
+    }
+
+    .pet-like-count strong {
+        font-size: 19px;
+    }
 }

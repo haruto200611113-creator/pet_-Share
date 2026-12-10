@@ -591,7 +591,6 @@ public class PetDAO {
 
                 return pets;
         }
-
         // =====================================
         // 旧：ペット全件取得
         // =====================================
@@ -986,13 +985,11 @@ public class PetDAO {
                         return false;
                 }
         }
-
         // =====================================
         // アカウントIDからペット一覧を取得
         // =====================================
 
-        public List<Pet> findByAccountId(
-                        int accountId) {
+        public List<Pet> findByAccountId(int accountId) {
 
                 String sql = """
                                 SELECT *
@@ -1005,151 +1002,49 @@ public class PetDAO {
 
                 try (
                                 Connection conn = getConnection();
-
                                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-                        ps.setInt(
-                                        1,
-                                        accountId);
+                        ps.setInt(1, accountId);
 
-                        try (
-                                        ResultSet rs = ps.executeQuery()) {
+                        try (ResultSet rs = ps.executeQuery()) {
 
                                 while (rs.next()) {
 
                                         Pet pet = new Pet();
 
-                                        pet.setPetId(
-                                                        rs.getInt(
-                                                                        "pet_id"));
-
-                                        pet.setAccountId(
-                                                        rs.getInt(
-                                                                        "account_id"));
-
-                                        pet.setPetName(
-                                                        rs.getString(
-                                                                        "pet_name"));
-
-                                        pet.setPetImage(
-                                                        rs.getString(
-                                                                        "pet_image"));
-
-                                        pet.setPetType(
-                                                        rs.getString(
-                                                                        "pet_type"));
-
-                                        pet.setBreed(
-                                                        rs.getString(
-                                                                        "breed"));
-
-                                        pet.setGender(
-                                                        rs.getString(
-                                                                        "gender"));
-
-                                        pet.setBirthDate(
-                                                        rs.getDate(
-                                                                        "birth_date"));
-
-                                        pet.setWeight(
-                                                        rs.getDouble(
-                                                                        "weight"));
-
-                                        pet.setPersonality(
-                                                        rs.getString(
-                                                                        "personality"));
-
-                                        pet.setFeatures(
-                                                        rs.getString(
-                                                                        "features"));
-
-                                        pet.setLikes(
-                                                        rs.getString(
-                                                                        "likes"));
-
-                                        pet.setDislikes(
-                                                        rs.getString(
-                                                                        "dislikes"));
-
-                                        pet.setOtherAnimals(
-                                                        rs.getString(
-                                                                        "other_animals"));
-
-                                        pet.setChildrenCompatibility(
-                                                        rs.getString(
-                                                                        "children_compatibility"));
-
-                                        pet.setFoodInfo(
-                                                        rs.getString(
-                                                                        "food_info"));
-
-                                        pet.setWalkInfo(
-                                                        rs.getString(
-                                                                        "walk_info"));
-
-                                        pet.setToiletInfo(
-                                                        rs.getString(
-                                                                        "toilet_info"));
-
-                                        pet.setAloneTime(
-                                                        rs.getString(
-                                                                        "alone_time"));
-
-                                        pet.setCareInfo(
-                                                        rs.getString(
-                                                                        "care_info"));
-
-                                        pet.setVaccination(
-                                                        rs.getString(
-                                                                        "vaccination"));
-
-                                        pet.setNeutering(
-                                                        rs.getString(
-                                                                        "neutering"));
-
-                                        pet.setMedicalHistory(
-                                                        rs.getString(
-                                                                        "medical_history"));
-
-                                        pet.setAllergies(
-                                                        rs.getString(
-                                                                        "allergies"));
-
-                                        pet.setMedication(
-                                                        rs.getString(
-                                                                        "medication"));
-
-                                        pet.setPrecautions(
-                                                        rs.getString(
-                                                                        "precautions"));
-
-                                        pet.setIsShared(
-                                                        rs.getBoolean(
-                                                                        "is_shared"));
-
-                                        pet.setSharePrice(
-                                                        rs.getInt(
-                                                                        "share_price"));
-
-                                        pet.setShareStartDate(
-                                                        rs.getDate(
-                                                                        "share_start_date"));
-
-                                        pet.setShareEndDate(
-                                                        rs.getDate(
-                                                                        "share_end_date"));
-
-                                        pet.setShareConditions(
-                                                        rs.getString(
-                                                                        "share_conditions"));
-
-                                        pet.setCreatedAt(
-                                                        rs.getTimestamp(
-                                                                        "created_at"));
-
-                                        pet.setUpdatedAt(
-                                                        rs.getTimestamp(
-                                                                        "updated_at"));
+                                        pet.setPetId(rs.getInt("pet_id"));
+                                        pet.setAccountId(rs.getInt("account_id"));
+                                        pet.setPetName(rs.getString("pet_name"));
+                                        pet.setPetImage(rs.getString("pet_image"));
+                                        pet.setPetType(rs.getString("pet_type"));
+                                        pet.setBreed(rs.getString("breed"));
+                                        pet.setGender(rs.getString("gender"));
+                                        pet.setBirthDate(rs.getDate("birth_date"));
+                                        pet.setWeight(rs.getDouble("weight"));
+                                        pet.setPersonality(rs.getString("personality"));
+                                        pet.setFeatures(rs.getString("features"));
+                                        pet.setLikes(rs.getString("likes"));
+                                        pet.setDislikes(rs.getString("dislikes"));
+                                        pet.setOtherAnimals(rs.getString("other_animals"));
+                                        pet.setChildrenCompatibility(rs.getString("children_compatibility"));
+                                        pet.setFoodInfo(rs.getString("food_info"));
+                                        pet.setWalkInfo(rs.getString("walk_info"));
+                                        pet.setToiletInfo(rs.getString("toilet_info"));
+                                        pet.setAloneTime(rs.getString("alone_time"));
+                                        pet.setCareInfo(rs.getString("care_info"));
+                                        pet.setVaccination(rs.getString("vaccination"));
+                                        pet.setNeutering(rs.getString("neutering"));
+                                        pet.setMedicalHistory(rs.getString("medical_history"));
+                                        pet.setAllergies(rs.getString("allergies"));
+                                        pet.setMedication(rs.getString("medication"));
+                                        pet.setPrecautions(rs.getString("precautions"));
+                                        pet.setIsShared(rs.getBoolean("is_shared"));
+                                        pet.setSharePrice(rs.getInt("share_price"));
+                                        pet.setShareStartDate(rs.getDate("share_start_date"));
+                                        pet.setShareEndDate(rs.getDate("share_end_date"));
+                                        pet.setShareConditions(rs.getString("share_conditions"));
+                                        pet.setCreatedAt(rs.getTimestamp("created_at"));
+                                        pet.setUpdatedAt(rs.getTimestamp("updated_at"));
 
                                         pets.add(pet);
                                 }
@@ -1157,9 +1052,7 @@ public class PetDAO {
 
                 } catch (SQLException e) {
 
-                        System.err.println(
-                                        "アカウントIDからペット一覧取得中にSQLエラーが発生しました。");
-
+                        System.err.println("アカウントIDからペット一覧取得中にSQLエラーが発生しました。");
                         e.printStackTrace();
                 }
 
@@ -1170,9 +1063,7 @@ public class PetDAO {
         // ペット削除
         // =====================================
 
-        public boolean deletePet(
-                        int petId,
-                        int accountId) {
+        public boolean deletePet(int petId, int accountId) {
 
                 String sql = """
                                 DELETE FROM pets
@@ -1182,49 +1073,30 @@ public class PetDAO {
 
                 try (
                                 Connection conn = getConnection();
-
                                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-                        ps.setInt(
-                                        1,
-                                        petId);
-
-                        ps.setInt(
-                                        2,
-                                        accountId);
+                        ps.setInt(1, petId);
+                        ps.setInt(2, accountId);
 
                         int result = ps.executeUpdate();
 
-                        System.out.println(
-                                        "=================================");
-
-                        System.out.println(
-                                        "ペット削除結果: "
-                                                        + result);
-
-                        System.out.println(
-                                        "pet_id: "
-                                                        + petId);
-
-                        System.out.println(
-                                        "account_id: "
-                                                        + accountId);
-
-                        System.out.println(
-                                        "=================================");
+                        System.out.println("=================================");
+                        System.out.println("ペット削除結果: " + result);
+                        System.out.println("pet_id: " + petId);
+                        System.out.println("account_id: " + accountId);
+                        System.out.println("=================================");
 
                         return result == 1;
 
                 } catch (SQLException e) {
 
-                        System.err.println(
-                                        "ペット削除中にSQLエラーが発生しました。");
-
+                        System.err.println("ペット削除中にSQLエラーが発生しました。");
                         e.printStackTrace();
 
                         return false;
                 }
         }
+
         // =====================================
         // いいね登録
         // =====================================
@@ -1235,7 +1107,7 @@ public class PetDAO {
                         return false;
                 }
 
-                String sql = """
+                String likeSql = """
                                 INSERT INTO pet_likes (account_id, pet_id)
                                 SELECT ?, pet_id
                                 FROM pets
@@ -1244,30 +1116,82 @@ public class PetDAO {
                                 AND is_shared = TRUE
                                 """;
 
-                try (
-                                Connection conn = getConnection();
-                                PreparedStatement ps = conn.prepareStatement(sql)) {
+                String historySql = """
+                                INSERT INTO pet_like_history (account_id, pet_id)
+                                VALUES (?, ?)
+                                """;
 
-                        ps.setInt(1, accountId);
-                        ps.setInt(2, petId);
-                        ps.setInt(3, accountId);
+                Connection conn = null;
 
-                        int result = ps.executeUpdate();
+                try {
+
+                        conn = getConnection();
+
+                        // トランザクション開始
+                        conn.setAutoCommit(false);
+
+                        // 現在のいいね状態を登録
+                        try (PreparedStatement ps = conn.prepareStatement(likeSql)) {
+
+                                ps.setInt(1, accountId);
+                                ps.setInt(2, petId);
+                                ps.setInt(3, accountId);
+
+                                int result = ps.executeUpdate();
+
+                                // いいね登録できなかった場合
+                                if (result != 1) {
+                                        conn.rollback();
+                                        return false;
+                                }
+                        }
+
+                        // 累計いいね履歴を登録
+                        try (PreparedStatement ps = conn.prepareStatement(historySql)) {
+
+                                ps.setInt(1, accountId);
+                                ps.setInt(2, petId);
+
+                                ps.executeUpdate();
+                        }
+
+                        // 両方成功した場合のみ確定
+                        conn.commit();
 
                         System.out.println("===== いいね登録 =====");
                         System.out.println("account_id: " + accountId);
                         System.out.println("pet_id: " + petId);
-                        System.out.println("登録結果: " + result);
+                        System.out.println("履歴登録: 成功");
                         System.out.println("======================");
 
-                        return result == 1;
+                        return true;
 
                 } catch (SQLException e) {
+
+                        // エラー時は両方取り消す
+                        if (conn != null) {
+                                try {
+                                        conn.rollback();
+                                } catch (SQLException rollbackError) {
+                                        rollbackError.printStackTrace();
+                                }
+                        }
 
                         System.err.println("いいね登録に失敗しました。");
                         e.printStackTrace();
 
                         return false;
+
+                } finally {
+
+                        if (conn != null) {
+                                try {
+                                        conn.setAutoCommit(true);
+                                        conn.close();
+                                } catch (SQLException e) {
+                                        e.printStackTrace();
+                                }
+                        }
                 }
         }
 
@@ -1302,6 +1226,7 @@ public class PetDAO {
                         System.out.println("解除結果: " + result);
                         System.out.println("======================");
 
+                        // 履歴テーブルは削除しない
                         return result == 1;
 
                 } catch (SQLException e) {
@@ -1340,7 +1265,6 @@ public class PetDAO {
                         try (ResultSet rs = ps.executeQuery()) {
 
                                 while (rs.next()) {
-
                                         petIds.add(rs.getInt("pet_id"));
                                 }
                         }
@@ -1396,19 +1320,12 @@ public class PetDAO {
                                         Pet pet = new Pet();
 
                                         pet.setPetId(rs.getInt("pet_id"));
-
                                         pet.setAccountId(rs.getInt("account_id"));
-
                                         pet.setPetName(rs.getString("pet_name"));
-
                                         pet.setPetImage(rs.getString("pet_image"));
-
                                         pet.setPetType(rs.getString("pet_type"));
-
                                         pet.setBirthDate(rs.getDate("birth_date"));
-
                                         pet.setIsShared(rs.getBoolean("is_shared"));
-
                                         pet.setCreatedAt(rs.getTimestamp("created_at"));
 
                                         pets.add(pet);
@@ -1423,4 +1340,75 @@ public class PetDAO {
 
                 return pets;
         }
+
+        // =====================================
+        // ペットごとの累計いいね数取得
+        // =====================================
+
+        public int getPetLikeCount(int petId) {
+
+                String sql = """
+                                SELECT COUNT(*)
+                                FROM pet_like_history
+                                WHERE pet_id = ?
+                                """;
+
+                try (
+                                Connection conn = getConnection();
+                                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                        ps.setInt(1, petId);
+
+                        try (ResultSet rs = ps.executeQuery()) {
+
+                                if (rs.next()) {
+                                        return rs.getInt(1);
+                                }
+                        }
+
+                } catch (SQLException e) {
+
+                        System.err.println("ペットの累計いいね数取得に失敗しました。");
+                        e.printStackTrace();
+                }
+
+                return 0;
+        }
+
+        // =====================================
+        // アカウント全体の累計いいね数取得
+        // =====================================
+
+        public int getAccountLikeCount(int accountId) {
+
+                String sql = """
+                                SELECT COUNT(*)
+                                FROM pet_like_history h
+                                INNER JOIN pets p
+                                    ON h.pet_id = p.pet_id
+                                WHERE p.account_id = ?
+                                """;
+
+                try (
+                                Connection conn = getConnection();
+                                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                        ps.setInt(1, accountId);
+
+                        try (ResultSet rs = ps.executeQuery()) {
+
+                                if (rs.next()) {
+                                        return rs.getInt(1);
+                                }
+                        }
+
+                } catch (SQLException e) {
+
+                        System.err.println("アカウントの累計いいね数取得に失敗しました。");
+                        e.printStackTrace();
+                }
+
+                return 0;
+        }
+
 }

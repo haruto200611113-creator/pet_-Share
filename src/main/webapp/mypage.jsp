@@ -3,6 +3,9 @@
     pageEncoding="UTF-8" %>
 
 <%@ page import="com.petshare.User" %>
+<%@ page import="com.petshare.PetDAO" %>
+<%@ page import="com.petshare.Pet" %>
+<%@ page import="java.util.List" %>
 
 <%
     // セッションからログインユーザー情報を取得
@@ -16,6 +19,19 @@
         return;
     }
 
+        // =====================================
+    // 累計いいね数取得
+    // =====================================
+
+    PetDAO petDAO = new PetDAO();
+
+    // 自分のペット全体の累計いいね数
+    int totalLikeCount =
+        petDAO.getAccountLikeCount(loginUser.getAccountId());
+
+    // 自分が登録しているペット一覧
+    List<Pet> myPets =
+        petDAO.findByAccountId(loginUser.getAccountId());
     // シェア設定結果
     String shareSuccess =
         request.getParameter("shareSuccess");
@@ -809,6 +825,31 @@
             </span>
 
         </a>
+        <!-- 累計獲得いいね数 -->
+
+<div class="status-card cumulative-like-card">
+
+    <span class="status-icon">
+        💗
+    </span>
+
+    <div>
+
+        <span class="status-label">
+            獲得いいね数
+        </span>
+
+        <strong>
+            <%= totalLikeCount %>
+        </strong>
+
+        <span class="unit">
+            件
+        </span>
+
+    </div>
+
+</div>
 
 
 
@@ -988,7 +1029,57 @@
 
 </section>
 
+<!-- ====================================
+     ペット別いいね数
+===================================== -->
 
+<section class="section">
+
+    <h2 class="section-title">
+        ペット別いいね数
+    </h2>
+
+    <div class="pet-like-list">
+
+        <% if (myPets.isEmpty()) { %>
+
+            <div class="pet-like-empty">
+                まだペットが登録されていません。
+            </div>
+
+        <% } else { %>
+
+            <% for (Pet pet : myPets) { %>
+
+                <div class="pet-like-card">
+
+                    <div class="pet-like-name">
+
+                        <%= escapeHtml(pet.getPetName()) %>
+
+                    </div>
+
+                    <div class="pet-like-count">
+
+                        ❤️
+
+                        <strong>
+                            <%= petDAO.getPetLikeCount(pet.getPetId()) %>
+                        </strong>
+
+                        件
+
+                    </div>
+
+                </div>
+
+            <% } %>
+
+        <% } %>
+
+    </div>
+
+</section>
 
 <!-- ====================================
      その他
