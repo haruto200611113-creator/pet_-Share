@@ -1,3 +1,7 @@
+/* =====================================================
+   基本設定
+===================================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -10,32 +14,49 @@ body {
     font-family: "Noto Sans JP", sans-serif;
 }
 
-/* ヘッダー */
+
+/* =====================================================
+   ヘッダー
+===================================================== */
 
 .page-header {
+    position: relative;
     padding: 25px 20px;
     background: #ffffff;
     border-bottom: 1px solid #eee3dc;
+    text-align: center;
 }
 
 .page-header h1 {
+    width: 100%;
     margin: 0;
     font-size: 25px;
+    font-weight: 700;
+    text-align: center;
 }
 
 .page-header p {
     margin: 7px 0 0;
     color: #998880;
     font-size: 13px;
+    text-align: center;
 }
 
-/* メイン */
+
+/* =====================================================
+   メイン
+===================================================== */
 
 .main-content {
     max-width: 1000px;
     margin: 0 auto;
     padding: 25px 20px;
 }
+
+
+/* =====================================================
+   一覧ヘッダー
+===================================================== */
 
 .list-header {
     display: flex;
@@ -54,7 +75,10 @@ body {
     font-size: 14px;
 }
 
-/* ペット一覧 */
+
+/* =====================================================
+   ペット一覧
+===================================================== */
 
 .pet-list {
     display: grid;
@@ -68,7 +92,18 @@ body {
     border-radius: 16px;
     background: #ffffff;
     box-shadow: 0 4px 15px rgba(121, 82, 58, .08);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
+
+.pet-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(121, 82, 58, .12);
+}
+
+
+/* =====================================================
+   ペット画像
+===================================================== */
 
 .pet-image-area {
     position: relative;
@@ -78,30 +113,50 @@ body {
 }
 
 .pet-image {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
 }
+
+
+/* =====================================================
+   いいねボタン
+===================================================== */
 
 .like-button {
     position: absolute;
     right: 12px;
     bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 44px;
     height: 44px;
+    padding: 0;
     border: none;
     border-radius: 50%;
     background: rgba(255, 255, 255, .95);
     color: #e45c5c;
     font-size: 25px;
     cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    transition: transform .2s ease, background .2s ease;
+}
+
+.like-button:hover {
+    transform: scale(1.1);
 }
 
 .like-button:disabled {
     opacity: .5;
     cursor: wait;
 }
+
+
+/* =====================================================
+   ペット情報
+===================================================== */
 
 .pet-info {
     padding: 15px;
@@ -117,22 +172,30 @@ body {
     margin: 5px 0;
     color: #75655d;
     font-size: 13px;
+    line-height: 1.6;
 }
 
-/* メッセージ */
+
+/* =====================================================
+   メッセージ
+===================================================== */
 
 .message {
-    padding: 45px 10px;
-    text-align: center;
-    color: #998880;
     grid-column: 1 / -1;
+    padding: 45px 10px;
+    color: #998880;
+    text-align: center;
+    line-height: 1.8;
 }
 
 .error {
     color: #d9534f;
 }
 
-/* 下部ナビ */
+
+/* =====================================================
+   下部ナビゲーション
+===================================================== */
 
 .bottom-nav {
     position: fixed;
@@ -166,9 +229,37 @@ body {
     color: #e45c5c;
 }
 
-/* スマートフォン */
+
+/* =====================================================
+   タブレット
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .main-content {
+        padding: 22px 16px;
+    }
+
+}
+
+
+/* =====================================================
+   スマートフォン
+===================================================== */
 
 @media (max-width: 480px) {
+
+    .page-header {
+        padding: 22px 15px;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+    .page-header p {
+        font-size: 12px;
+    }
 
     .main-content {
         padding: 20px 12px;
@@ -176,6 +267,10 @@ body {
 
     .pet-list {
         gap: 12px;
+    }
+
+    .pet-card {
+        border-radius: 13px;
     }
 
     .pet-info {
@@ -186,10 +281,37 @@ body {
         font-size: 16px;
     }
 
+    .pet-detail {
+        font-size: 12px;
+    }
+
+    .like-button {
+        width: 40px;
+        height: 40px;
+        right: 8px;
+        bottom: 8px;
+        font-size: 23px;
+    }
+
 }
-/* ページタイトルを中央揃え */
-.page-title {
-    text-align: center;
-    width: 100%;
-    margin: 0 auto 20px;
+
+
+/* =====================================================
+   小さいスマートフォン
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .page-header h1 {
+        font-size: 20px;
+    }
+
+    .pet-name {
+        font-size: 14px;
+    }
+
+    .pet-detail {
+        font-size: 11px;
+    }
+
 }
