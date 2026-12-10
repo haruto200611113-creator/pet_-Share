@@ -187,3 +187,9 @@ body {
     }
 
 }
+/* ページタイトルを中央揃え */
+.page-title {
+    text-align: center;
+    width: 100%;
+    margin: 0 auto 20px;
+}
