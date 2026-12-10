@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>いいね一覧 | Pet Share</title>
+
+    <link rel="stylesheet" href="likes.css">
+</head>
+
+<body>
+
+    <header class="page-header">
+        <h1>いいね</h1>
+        <p>お気に入りのペット一覧</p>
+    </header>
+
+    <main class="main-content">
+
+        <div class="list-header">
+            <h2>いいねしたペット</h2>
+            <span id="resultCount">0 件</span>
+        </div>
+
+        <div id="loadingMessage" class="message">
+            読み込み中...
+        </div>
+
+        <div id="petList" class="pet-list"></div>
+
+        <div id="errorMessage" class="message error" hidden>
+            いいね一覧を取得できませんでした。
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+
+        <a href="home.html" class="nav-item" data-page="home">
+            <span class="nav-icon">🏠</span>
+            <small>ホーム</small>
+        </a>
+
+        <a href="likes.html" class="nav-item active" data-page="like">
+            <span class="nav-icon">❤️</span>
+            <small>いいね</small>
+        </a>
+
+        <a href="chat.html" class="nav-item" data-page="chat">
+            <span class="nav-icon">💬</span>
+            <small>チャット</small>
+        </a>
+
+        <a href="mypage.jsp" class="nav-item" data-page="account">
+            <span class="nav-icon">👤</span>
+            <small>アカウント</small>
+        </a>
+
+    </nav>
+
+    <script src="likes.js"></script>
+
+</body>
+</html>
