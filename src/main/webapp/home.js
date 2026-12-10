@@ -519,19 +519,18 @@ applyButton.addEventListener(
 
 
 /* =====================================================
-   いいね
+   いいね（データベース連携）
 ===================================================== */
 
-function toggleLike(petId) {
+async function toggleLike(petId) {
 
+    // 対象のペットを取得
     const pet =
-        pets.find(
-            function (item) {
+        pets.find(function (item) {
 
-                return item.petId === petId;
+            return item.petId === petId;
 
-            }
-        );
+        });
 
 
     if (!pet) {
@@ -541,16 +540,116 @@ function toggleLike(petId) {
     }
 
 
-    pet.liked =
-        !pet.liked;
+    // 変更後のいいね状態
+    const nextLiked = !pet.liked;
 
 
-    displayPets(
-        getFilteredPets()
-    );
+    // ボタンを一時的に無効化
+    const button =
+        document.querySelector(
+            `.like-button[data-pet-id="${petId}"]`
+        );
+
+    if (button) {
+
+        button.disabled = true;
+
+    }
+
+
+    try {
+
+        // =====================================
+        // サーバーへ送信
+        // =====================================
+
+        const params = new URLSearchParams();
+
+        params.append("petId", petId);
+
+        params.append("liked", nextLiked);
+
+
+        const response = await fetch("like", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                    "application/x-www-form-urlencoded; charset=UTF-8"
+
+            },
+
+            body: params.toString()
+
+        });
+
+
+        // =====================================
+        // ログイン切れ確認
+        // =====================================
+
+        if (response.status === 401) {
+
+            alert("ログインしてください。");
+
+            window.location.href = "login.html";
+
+            return;
+
+        }
+
+
+        const result = await response.json();
+
+
+        // =====================================
+        // 更新成功確認
+        // =====================================
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message || "いいねの更新に失敗しました。"
+            );
+
+        }
+
+
+        // =====================================
+        // 画面更新
+        // =====================================
+
+        pet.liked = result.liked;
+
+
+        displayPets(
+            getFilteredPets()
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "いいね処理エラー:",
+            error
+        );
+
+        alert(
+            "いいねの更新に失敗しました。もう一度お試しください。"
+        );
+
+
+        if (button) {
+
+            button.disabled = false;
+
+        }
+
+    }
 
 }
-
 
 /* =====================================================
    投稿モーダル

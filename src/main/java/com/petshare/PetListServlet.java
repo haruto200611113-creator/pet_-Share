@@ -12,6 +12,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import java.util.Set;
+import java.util.HashSet;
+
 @WebServlet("/pet-list")
 public class PetListServlet extends HttpServlet {
 
@@ -52,6 +55,9 @@ public class PetListServlet extends HttpServlet {
                         long startTime = System.currentTimeMillis();
 
                         List<Pet> pets = petDAO.findAll(loginAccountId);
+                        // ログインユーザーがいいねしたペットIDを取得
+                        Set<Integer> likedPetIds = new HashSet<>(
+                                        petDAO.findLikedPetIds(loginAccountId));
 
                         long dbTime = System.currentTimeMillis() - startTime;
 
@@ -116,9 +122,11 @@ public class PetListServlet extends HttpServlet {
                                                                                 pet.getCreatedAt())
                                                                 + "\",");
 
-                                out.print(
-                                                "\"liked\":false");
+                                // このペットにいいねしているか確認
+                                boolean liked = likedPetIds.contains(pet.getPetId());
 
+                                out.print(
+                                                "\"liked\":" + liked);
                                 out.print("}");
                         }
 

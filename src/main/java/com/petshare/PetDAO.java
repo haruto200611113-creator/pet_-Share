@@ -1225,4 +1225,202 @@ public class PetDAO {
                         return false;
                 }
         }
+        // =====================================
+        // いいね登録
+        // =====================================
+
+        public boolean addLike(int accountId, int petId) {
+
+                if (accountId <= 0 || petId <= 0) {
+                        return false;
+                }
+
+                String sql = """
+                                INSERT INTO pet_likes (account_id, pet_id)
+                                SELECT ?, pet_id
+                                FROM pets
+                                WHERE pet_id = ?
+                                AND account_id <> ?
+                                AND is_shared = TRUE
+                                """;
+
+                try (
+                                Connection conn = getConnection();
+                                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                        ps.setInt(1, accountId);
+                        ps.setInt(2, petId);
+                        ps.setInt(3, accountId);
+
+                        int result = ps.executeUpdate();
+
+                        System.out.println("===== いいね登録 =====");
+                        System.out.println("account_id: " + accountId);
+                        System.out.println("pet_id: " + petId);
+                        System.out.println("登録結果: " + result);
+                        System.out.println("======================");
+
+                        return result == 1;
+
+                } catch (SQLException e) {
+
+                        System.err.println("いいね登録に失敗しました。");
+                        e.printStackTrace();
+
+                        return false;
+                }
+        }
+
+        // =====================================
+        // いいね解除
+        // =====================================
+
+        public boolean removeLike(int accountId, int petId) {
+
+                if (accountId <= 0 || petId <= 0) {
+                        return false;
+                }
+
+                String sql = """
+                                DELETE FROM pet_likes
+                                WHERE account_id = ?
+                                AND pet_id = ?
+                                """;
+
+                try (
+                                Connection conn = getConnection();
+                                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                        ps.setInt(1, accountId);
+                        ps.setInt(2, petId);
+
+                        int result = ps.executeUpdate();
+
+                        System.out.println("===== いいね解除 =====");
+                        System.out.println("account_id: " + accountId);
+                        System.out.println("pet_id: " + petId);
+                        System.out.println("解除結果: " + result);
+                        System.out.println("======================");
+
+                        return result == 1;
+
+                } catch (SQLException e) {
+
+                        System.err.println("いいね解除に失敗しました。");
+                        e.printStackTrace();
+
+                        return false;
+                }
+        }
+
+        // =====================================
+        // いいね済みペットID一覧取得
+        // =====================================
+
+        public List<Integer> findLikedPetIds(int accountId) {
+
+                List<Integer> petIds = new ArrayList<>();
+
+                if (accountId <= 0) {
+                        return petIds;
+                }
+
+                String sql = """
+                                SELECT pet_id
+                                FROM pet_likes
+                                WHERE account_id = ?
+                                """;
+
+                try (
+                                Connection conn = getConnection();
+                                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                        ps.setInt(1, accountId);
+
+                        try (ResultSet rs = ps.executeQuery()) {
+
+                                while (rs.next()) {
+
+                                        petIds.add(rs.getInt("pet_id"));
+                                }
+                        }
+
+                } catch (SQLException e) {
+
+                        System.err.println("いいね状態の取得に失敗しました。");
+                        e.printStackTrace();
+                }
+
+                return petIds;
+        }
+
+        // =====================================
+        // いいねしたペット一覧取得
+        // =====================================
+
+        public List<Pet> findLikedPets(int accountId) {
+
+                List<Pet> pets = new ArrayList<>();
+
+                if (accountId <= 0) {
+                        return pets;
+                }
+
+                String sql = """
+                                SELECT
+                                    p.pet_id,
+                                    p.account_id,
+                                    p.pet_name,
+                                    p.pet_image,
+                                    p.pet_type,
+                                    p.birth_date,
+                                    p.is_shared,
+                                    p.created_at
+                                FROM pet_likes l
+                                INNER JOIN pets p
+                                    ON l.pet_id = p.pet_id
+                                WHERE l.account_id = ?
+                                ORDER BY l.created_at DESC
+                                """;
+
+                try (
+                                Connection conn = getConnection();
+                                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                        ps.setInt(1, accountId);
+
+                        try (ResultSet rs = ps.executeQuery()) {
+
+                                while (rs.next()) {
+
+                                        Pet pet = new Pet();
+
+                                        pet.setPetId(rs.getInt("pet_id"));
+
+                                        pet.setAccountId(rs.getInt("account_id"));
+
+                                        pet.setPetName(rs.getString("pet_name"));
+
+                                        pet.setPetImage(rs.getString("pet_image"));
+
+                                        pet.setPetType(rs.getString("pet_type"));
+
+                                        pet.setBirthDate(rs.getDate("birth_date"));
+
+                                        pet.setIsShared(rs.getBoolean("is_shared"));
+
+                                        pet.setCreatedAt(rs.getTimestamp("created_at"));
+
+                                        pets.add(pet);
+                                }
+                        }
+
+                } catch (SQLException e) {
+
+                        System.err.println("いいね一覧の取得に失敗しました。");
+                        e.printStackTrace();
+                }
+
+                return pets;
+        }
 }
