@@ -780,3 +780,24 @@ body {
             scale(1);
     }
 }
+/* ====================================
+   自己紹介カード
+==================================== */
+
+.introduction-card {
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 15px;
+    min-height: 80px;
+}
+
+.introduction-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555555;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}

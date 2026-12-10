@@ -390,13 +390,34 @@
             編集
         </a>
 
+       </section>
+
+
+    <!-- ====================================
+         自己紹介
+    ==================================== -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            自己紹介
+        </h2>
+
+        <div class="introduction-card">
+
+            <p id="selfIntroductionDisplay">
+                まだ自己紹介文がありません。
+            </p>
+
+        </div>
+
     </section>
 
 
 
     <!-- ====================================
          登録情報
-    ===================================== -->
+    ==================================== -->
 
     <section class="section">
 
@@ -1169,7 +1190,27 @@ document.addEventListener(
 
             const profile =
                 await response.json();
+            /* ==============================
+   自己紹介文の表示
+============================== */
 
+const selfIntroductionDisplay =
+    document.getElementById("selfIntroductionDisplay");
+
+if (
+    profile.selfIntroduction &&
+    profile.selfIntroduction.trim() !== ""
+) {
+
+    selfIntroductionDisplay.textContent =
+        profile.selfIntroduction;
+
+} else {
+
+    selfIntroductionDisplay.textContent =
+        "まだ自己紹介文がありません。";
+
+}
 
             const profileImage =
                 document.getElementById(
