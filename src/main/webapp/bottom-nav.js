@@ -85,8 +85,8 @@ document.addEventListener(
                  チャット
             ========================== -->
 
-            <a
-                href="chat.html"
+           <a
+                href="coming-soon.html?feature=chat"
                 class="nav-item"
                 data-page="chat"
                 aria-label="チャット"
