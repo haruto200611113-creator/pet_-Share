@@ -23,7 +23,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>パスワード - ペットシェアアプリ</title>
+    <title>パスワード - Petime</title>
 
     <link
         rel="stylesheet"
@@ -31,6 +31,7 @@
     >
 
     <link rel="stylesheet" href="common-menu.css">
+    <link rel="stylesheet" href="bottom-nav.css">
 </head>
 
 <body>
@@ -173,6 +174,7 @@
 <script src="account-password.js"></script>
 
     <script src="common-menu.js"></script>
+    <script src="bottom-nav.js"></script>
 </body>
 
 </html>

@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <a href="settings.html" class="menu-item">
                     <span class="menu-icon">⚙️</span><span>設定</span>
                 </a>
-                <button type="button" id="logoutButton"
+                <button type="button" id="commonMenuLogoutButton"
                         class="menu-item menu-button-item">
                     <span class="menu-icon">🚪</span><span>ログアウト</span>
                 </button>
@@ -234,7 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
        既存の専用モーダルがある画面はそれを利用し、
        ない画面は共通モーダルを生成して表示
     ----------------------------------------------- */
-    const logoutButton = document.getElementById("logoutButton");
+    const logoutButton = sideMenu.querySelector("#commonMenuLogoutButton");
 
     if (logoutButton) {
         logoutButton.addEventListener("click", function () {

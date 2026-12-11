@@ -203,3 +203,22 @@ body.menu-open .side-menu {
     }
 
 }
+
+
+/* =====================================================
+   下部ナビゲーションと本文の重なり防止
+===================================================== */
+
+html {
+    scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+body.has-bottom-nav {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+}
+
+/* スマートフォンのセーフエリアにも対応 */
+.bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: content-box;
+}

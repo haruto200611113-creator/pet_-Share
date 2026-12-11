@@ -40,7 +40,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>生年月日 - ペットシェアアプリ</title>
+    <title>生年月日 - Petime</title>
 
     <link
         rel="stylesheet"
@@ -48,6 +48,7 @@
     >
 
     <link rel="stylesheet" href="common-menu.css">
+    <link rel="stylesheet" href="bottom-nav.css">
 </head>
 
 <body>
@@ -165,6 +166,7 @@
 <script src="account-birthdate.js"></script>
 
     <script src="common-menu.js"></script>
+    <script src="bottom-nav.js"></script>
 </body>
 
 </html>

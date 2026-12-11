@@ -56,6 +56,7 @@
     >
 
     <link rel="stylesheet" href="common-menu.css">
+    <link rel="stylesheet" href="bottom-nav.css">
 </head>
 
 
@@ -596,6 +597,7 @@
 
 
     <script src="common-menu.js"></script>
+    <script src="bottom-nav.js"></script>
 </body>
 
 </html>

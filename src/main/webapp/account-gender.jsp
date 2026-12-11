@@ -49,7 +49,7 @@ switch (gender) {
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>性別 - ペットシェアアプリ</title>
+    <title>性別 - Petime</title>
 
     <link
         rel="stylesheet"
@@ -57,6 +57,7 @@ switch (gender) {
     >
 
     <link rel="stylesheet" href="common-menu.css">
+    <link rel="stylesheet" href="bottom-nav.css">
 </head>
 
 <body>
@@ -175,6 +176,7 @@ switch (gender) {
 <script src="account-gender.js"></script>
 
     <script src="common-menu.js"></script>
+    <script src="bottom-nav.js"></script>
 </body>
 
 </html>

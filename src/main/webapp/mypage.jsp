@@ -138,22 +138,19 @@ int likedPetCount = likedPets.size();
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>マイページ - ペットシェアアプリ</title>
+    <title>マイページ - Petime</title>
 
     <link
         rel="stylesheet"
         href="mypage.css"
     >
 <link
-        rel="stylesheet"
-        href="bottom-nav.css"
-    >
-    <link
     rel="stylesheet"
     href="logout-confirm.css"
 >
 
     <link rel="stylesheet" href="common-menu.css">
+    <link rel="stylesheet" href="bottom-nav.css">
 </head>
 
 
@@ -1248,8 +1245,6 @@ if (
 
 
 <script src="mypage.js"></script>
-
-<script src="bottom-nav.js"></script>
 <!-- ========================================
      シェア完了・エラー表示制御
 ========================================= -->
@@ -1410,5 +1405,6 @@ document.addEventListener(
 <script src="logout-confirm.js"></script>
 
     <script src="common-menu.js"></script>
+    <script src="bottom-nav.js"></script>
 </body>
 </html>

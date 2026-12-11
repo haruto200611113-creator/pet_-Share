@@ -50,10 +50,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>氏名 - ペットシェアアプリ</title>
+    <title>氏名 - Petime</title>
 
     <link rel="stylesheet" href="account-name.css">
     <link rel="stylesheet" href="common-menu.css">
+    <link rel="stylesheet" href="bottom-nav.css">
 </head>
 
 <body>
@@ -126,5 +127,6 @@
 <script src="account-name.js"></script>
 
     <script src="common-menu.js"></script>
+    <script src="bottom-nav.js"></script>
 </body>
 </html>
