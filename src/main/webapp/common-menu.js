@@ -1,56 +1,74 @@
 /* =====================================================
    Pet Share
    共通ハンバーガーメニュー
-   全ページ共通管理
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* ========================================
-       二重生成防止
-    ======================================== */
+    /* =================================================
+       ハンバーガーボタン取得・生成
+    ================================================= */
 
-    if (document.getElementById("sideMenu")) {
-        return;
+    let menuButton = document.getElementById("menuButton");
+
+    if (!menuButton) {
+
+        menuButton = document.createElement("button");
+
+        menuButton.type = "button";
+        menuButton.id = "menuButton";
+        menuButton.className = "menu-button";
+        menuButton.setAttribute("aria-label", "メニューを開く");
+        menuButton.textContent = "☰";
+
+        const header = document.querySelector("header");
+
+        if (header) {
+            header.appendChild(menuButton);
+        } else {
+            document.body.appendChild(menuButton);
+        }
+
     }
 
 
-    /* ========================================
-       ハンバーガーボタン生成
-    ======================================== */
+    /* =================================================
+       背景オーバーレイ取得・生成
+    ================================================= */
 
-    const menuButton = document.createElement("button");
+    let menuOverlay = document.getElementById("menuOverlay");
 
-    menuButton.type = "button";
-    menuButton.id = "menuButton";
-    menuButton.className = "menu-button";
-    menuButton.setAttribute("aria-label", "メニューを開く");
-    menuButton.innerHTML = "☰";
+    if (!menuOverlay) {
 
+        menuOverlay = document.createElement("div");
 
-    /* ========================================
-       背景オーバーレイ生成
-    ======================================== */
+        menuOverlay.id = "menuOverlay";
+        menuOverlay.className = "menu-overlay";
 
-    const menuOverlay = document.createElement("div");
+        document.body.appendChild(menuOverlay);
 
-    menuOverlay.id = "menuOverlay";
-    menuOverlay.className = "menu-overlay";
+    }
 
 
-    /* ========================================
-       サイドメニュー生成
-    ======================================== */
+    /* =================================================
+       古いサイドメニューを削除
+    ================================================= */
+
+    const oldMenu = document.getElementById("sideMenu");
+
+    if (oldMenu) {
+        oldMenu.remove();
+    }
+
+
+    /* =================================================
+       共通サイドメニュー生成
+    ================================================= */
 
     const sideMenu = document.createElement("aside");
 
     sideMenu.id = "sideMenu";
     sideMenu.className = "side-menu";
-
-
-    /* ========================================
-       メニュー内容
-    ======================================== */
 
     sideMenu.innerHTML = `
 
@@ -74,9 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="menu-content">
 
 
-            <!-- ====================================
-                 アカウント
-            ===================================== -->
+            <!-- アカウント -->
 
             <div class="menu-section">
 
@@ -105,9 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
 
 
-            <!-- ====================================
-                 ペットシェア
-            ===================================== -->
+            <!-- ペットシェア -->
 
             <div class="menu-section">
 
@@ -131,9 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
 
 
-            <!-- ====================================
-                 サポート
-            ===================================== -->
+            <!-- サポート -->
 
             <div class="menu-section">
 
@@ -162,9 +174,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
 
 
-            <!-- ====================================
-                 その他
-            ===================================== -->
+            <!-- その他 -->
 
             <div class="menu-section">
 
@@ -187,152 +197,153 @@ document.addEventListener("DOMContentLoaded", function () {
 
             </div>
 
+
         </div>
 
     `;
 
 
-    /* ========================================
-       HTMLへ追加
-    ======================================== */
-
-    document.body.appendChild(menuOverlay);
     document.body.appendChild(sideMenu);
 
 
-    /* ========================================
-       ハンバーガーボタンの配置
-    ======================================== */
+    /* =================================================
+       現在のページを強調表示
+    ================================================= */
 
-    const pageHeader = document.querySelector(
-        ".header, .page-header"
-    );
+    const currentPage =
+        window.location.pathname.split("/").pop();
 
-    const pageTitle = document.querySelector("h1");
+    sideMenu.querySelectorAll(".menu-item[href]").forEach(function (item) {
 
-    if (pageHeader && pageTitle) {
+        const itemPage =
+            item.getAttribute("href").split("?")[0];
 
-        if (pageHeader.classList.contains("page-header")) {
+        if (itemPage === currentPage) {
 
-            const wrapper = document.createElement("div");
-
-            wrapper.className = "page-title-with-menu";
-
-            pageHeader.insertBefore(wrapper, pageTitle);
-
-            wrapper.appendChild(pageTitle);
-            wrapper.appendChild(menuButton);
-
-        } else {
-
-            pageHeader.appendChild(menuButton);
-
-        }
-
-    } else {
-
-        document.body.appendChild(menuButton);
-
-    }
-
-
-    /* ========================================
-       現在のページを選択状態にする
-    ======================================== */
-
-    const currentPage = location.pathname.split("/").pop();
-
-    sideMenu.querySelectorAll(".menu-item[href]").forEach(item => {
-
-        const linkPage = item.getAttribute("href").split("?")[0];
-
-        if (linkPage === currentPage) {
             item.classList.add("active");
+
         }
 
     });
 
 
-    /* ========================================
-       メニュー開閉
-    ======================================== */
-
-    const closeMenuButton = document.getElementById(
-        "closeMenuButton"
-    );
-
+    /* =================================================
+       メニューを開く
+    ================================================= */
 
     function openMenu() {
 
         sideMenu.classList.add("show");
+
         menuOverlay.classList.add("show");
 
         document.body.classList.add("menu-open");
+
         document.body.style.overflow = "hidden";
+
+        menuButton.setAttribute("aria-expanded", "true");
 
     }
 
+
+    /* =================================================
+       メニューを閉じる
+    ================================================= */
 
     function closeMenu() {
 
         sideMenu.classList.remove("show");
+
         menuOverlay.classList.remove("show");
 
         document.body.classList.remove("menu-open");
+
         document.body.style.overflow = "";
+
+        menuButton.setAttribute("aria-expanded", "false");
 
     }
 
 
-    /* ========================================
-       ボタン操作
-    ======================================== */
+    /* =================================================
+       ハンバーガーボタン
+    ================================================= */
 
-    menuButton.addEventListener("click", openMenu);
+    menuButton.addEventListener("click", function () {
 
-    closeMenuButton.addEventListener("click", closeMenu);
+        openMenu();
 
-    menuOverlay.addEventListener("click", closeMenu);
+    });
 
 
-    /* ========================================
+    /* =================================================
+       閉じるボタン
+    ================================================= */
+
+    const closeMenuButton =
+        document.getElementById("closeMenuButton");
+
+    closeMenuButton.addEventListener("click", function () {
+
+        closeMenu();
+
+    });
+
+
+    /* =================================================
+       背景クリック
+    ================================================= */
+
+    menuOverlay.addEventListener("click", function () {
+
+        closeMenu();
+
+    });
+
+
+    /* =================================================
        ESCキー
-    ======================================== */
+    ================================================= */
 
     document.addEventListener("keydown", function (event) {
 
         if (event.key === "Escape") {
+
             closeMenu();
+
         }
 
     });
 
 
-    /* ========================================
+    /* =================================================
        ログアウト
-    ======================================== */
+    ================================================= */
 
-    const logoutButton = document.getElementById("logoutButton");
+    const logoutButton =
+        document.getElementById("logoutButton");
 
     logoutButton.addEventListener("click", function () {
+
+        closeMenu();
 
         if (typeof window.showLogoutConfirm === "function") {
 
             window.showLogoutConfirm();
 
-            return;
+        } else {
+
+            const result = confirm("ログアウトしますか？");
+
+            if (!result) {
+                return;
+            }
+
+            sessionStorage.clear();
+
+            window.location.href = "login.html";
 
         }
-
-        const result = confirm("ログアウトしますか？");
-
-        if (!result) {
-            return;
-        }
-
-        sessionStorage.clear();
-
-        window.location.href = "login.html";
 
     });
 
