@@ -7,28 +7,54 @@
 
     <title>いいね一覧 | Pet Share</title>
 
+    <!-- いいね一覧CSS -->
     <link rel="stylesheet" href="likes.css">
+
+    <!-- 共通下部ナビゲーションCSS -->
+    <link rel="stylesheet" href="bottom-nav.css">
+
+    <!-- 共通ハンバーガーメニューCSS -->
+    <link rel="stylesheet" href="common-menu.css">
+
 </head>
 
 <body>
 
+    <!-- =========================
+         ヘッダー
+    ========================== -->
+
     <header class="page-header">
+
         <h1>いいね</h1>
+
         <p>お気に入りのペット一覧</p>
+
     </header>
+
+
+    <!-- =========================
+         メイン
+    ========================== -->
 
     <main class="main-content">
 
         <div class="list-header">
+
             <h2>いいねしたペット</h2>
+
             <span id="resultCount">0 件</span>
+
         </div>
+
 
         <div id="loadingMessage" class="message">
             読み込み中...
         </div>
 
+
         <div id="petList" class="pet-list"></div>
+
 
         <div id="errorMessage" class="message error" hidden>
             いいね一覧を取得できませんでした。
@@ -36,31 +62,20 @@
 
     </main>
 
-    <nav class="bottom-nav">
 
-        <a href="home.html" class="nav-item" data-page="home">
-            <span class="nav-icon">🏠</span>
-            <small>ホーム</small>
-        </a>
+    <!-- =========================
+         JavaScript
+    ========================== -->
 
-        <a href="likes.html" class="nav-item active" data-page="like">
-            <span class="nav-icon">❤️</span>
-            <small>いいね</small>
-        </a>
+    <!-- 共通下部ナビゲーション -->
+    <script src="bottom-nav.js"></script>
 
-        <a href="chat.html" class="nav-item" data-page="chat">
-            <span class="nav-icon">💬</span>
-            <small>チャット</small>
-        </a>
+    <!-- 共通ハンバーガーメニュー -->
+    <script src="common-menu.js"></script>
 
-        <a href="mypage.jsp" class="nav-item" data-page="account">
-            <span class="nav-icon">👤</span>
-            <small>アカウント</small>
-        </a>
-
-    </nav>
-
+    <!-- いいね一覧機能 -->
     <script src="likes.js"></script>
 
 </body>
+
 </html>
