@@ -76,6 +76,8 @@ body {
     position: absolute;
 
     left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
 
     width: 40px;
 
@@ -101,7 +103,7 @@ body {
 
 
 .back-button:active {
-    transform: scale(0.95);
+    transform: translateY(-50%) scale(0.95);
 }
 
 

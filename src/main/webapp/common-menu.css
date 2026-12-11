@@ -47,46 +47,59 @@
    ハンバーガーボタン
 ===================================================== */
 
-.menu-button {
+/* =====================================================
+   ヘッダー共通設定
+===================================================== */
+
+.header,
+.page-header {
     position: relative;
+}
 
-    grid-column: 3;
+/* =====================================================
+   ハンバーガーボタン
+===================================================== */
 
-    grid-row: 1;
+.menu-button {
+    position: absolute;
 
-    justify-self: end;
+    top: 12px;
+    right: 16px;
 
     width: 44px;
     height: 44px;
 
     border: none;
-
     border-radius: 12px;
 
     background: rgba(255, 255, 255, 0.95);
-
     color: #6f5a4e;
 
     font-size: 25px;
 
     display: flex;
-
     justify-content: center;
-
     align-items: center;
 
     cursor: pointer;
 
     z-index: 2200;
 
-    box-shadow:
-        0 3px 12px rgba(121, 82, 58, 0.12);
+    box-shadow: 0 3px 12px rgba(121, 82, 58, 0.12);
 
     transition:
         background 0.2s,
         transform 0.2s;
 }
 
+.menu-button:hover {
+    background: #fffaf7;
+    transform: scale(1.03);
+}
+
+.menu-button:active {
+    transform: scale(0.92);
+}
 
 /* =====================================================
    ハンバーガーボタン：ホバー
@@ -579,4 +592,83 @@ body.menu-open .menu-button {
 
 body.menu-open .menu-button {
     z-index: 1900;
+}
+
+/* =====================================================
+   全ページ共通：タイトル右側のハンバーガーメニュー
+   この定義を共通CSSの末尾に置き、各ページの旧指定を統一する
+===================================================== */
+.header,
+.page-header {
+    position: relative;
+}
+
+.menu-button {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #eadfd8;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #5b4b43;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2200;
+    box-shadow: 0 3px 10px rgba(121, 82, 58, .10);
+    transition: transform .2s, background .2s, box-shadow .2s;
+}
+
+.menu-button:hover {
+    background: #fff8f4;
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 5px 14px rgba(121, 82, 58, .15);
+}
+
+.menu-button:active {
+    transform: translateY(-50%) scale(.95);
+}
+
+@media (max-width: 600px) {
+    .menu-button {
+        right: 12px;
+        width: 42px;
+        height: 42px;
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 400px) {
+    .menu-button {
+        right: 10px;
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+}
+
+/* ホーム：タイトルを中央に保ち、右側のボタンと重ならない余白 */
+.header-title-area {
+    padding-left: 56px;
+    padding-right: 56px;
+}
+
+/* いいね：2段タイトルを中央に保ち、右側にボタン用の余白 */
+.page-header {
+    padding-left: 76px;
+    padding-right: 76px;
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        padding-left: 64px;
+        padding-right: 64px;
+    }
 }
