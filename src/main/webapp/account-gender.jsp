@@ -58,6 +58,8 @@ switch (gender) {
 
     <link rel="stylesheet" href="common-menu.css">
     <link rel="stylesheet" href="bottom-nav.css">
+    <link rel="stylesheet" href="common-modal.css">
+    <script src="common-modal.js" defer></script>
 </head>
 
 <body>

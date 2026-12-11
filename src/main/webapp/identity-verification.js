@@ -74,7 +74,7 @@ if (startButton) {
 
     startButton.addEventListener(
         "click",
-        function () {
+        async function () {
 
             /*
              * 現在は画面確認用のため、
