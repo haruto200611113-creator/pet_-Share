@@ -56,6 +56,7 @@ switch (gender) {
         href="account-gender.css"
     >
 
+    <link rel="stylesheet" href="common-menu.css">
 </head>
 
 <body>
@@ -173,6 +174,7 @@ switch (gender) {
 
 <script src="account-gender.js"></script>
 
+    <script src="common-menu.js"></script>
 </body>
 
 </html>

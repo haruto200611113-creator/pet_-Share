@@ -109,6 +109,7 @@
         href="account-address.css"
     >
 
+    <link rel="stylesheet" href="common-menu.css">
 </head>
 
 
@@ -510,6 +511,7 @@
 <script src="account-address.js"></script>
 
 
+    <script src="common-menu.js"></script>
 </body>
 
 </html>

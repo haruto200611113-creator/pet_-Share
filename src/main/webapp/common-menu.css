@@ -672,3 +672,64 @@ body.menu-open .menu-button {
         padding-right: 64px;
     }
 }
+
+
+/* =====================================================
+   全ページ共通：ハンバーガーボタンの位置
+===================================================== */
+
+/* ヘッダー内に配置されたボタン */
+header {
+    position: relative;
+}
+
+header .menu-button {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    z-index: 2200;
+}
+
+/* ホバー・クリック時も縦位置を維持 */
+header .menu-button:hover {
+    transform: translateY(-50%) scale(1.03);
+}
+
+header .menu-button:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+/* ヘッダーがない画面では右上に固定 */
+.menu-button.menu-button-floating {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    transform: none;
+    z-index: 2200;
+}
+
+.menu-button.menu-button-floating:hover {
+    transform: scale(1.03);
+}
+
+.menu-button.menu-button-floating:active {
+    transform: scale(0.92);
+}
+
+@media (max-width: 600px) {
+    header .menu-button {
+        right: 12px;
+        width: 42px;
+        height: 42px;
+        font-size: 23px;
+    }
+
+    .menu-button.menu-button-floating {
+        top: 10px;
+        right: 12px;
+        width: 42px;
+        height: 42px;
+        font-size: 23px;
+    }
+}

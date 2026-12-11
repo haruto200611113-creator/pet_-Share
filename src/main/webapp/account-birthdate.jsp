@@ -47,6 +47,7 @@
         href="account-birthdate.css"
     >
 
+    <link rel="stylesheet" href="common-menu.css">
 </head>
 
 <body>
@@ -163,6 +164,7 @@
 
 <script src="account-birthdate.js"></script>
 
+    <script src="common-menu.js"></script>
 </body>
 
 </html>

@@ -144,13 +144,7 @@ int likedPetCount = likedPets.size();
         rel="stylesheet"
         href="mypage.css"
     >
-
-    <link
-        rel="stylesheet"
-        href="common-menu.css"
-    >
-
-    <link
+<link
         rel="stylesheet"
         href="bottom-nav.css"
     >
@@ -159,6 +153,7 @@ int likedPetCount = likedPets.size();
     href="logout-confirm.css"
 >
 
+    <link rel="stylesheet" href="common-menu.css">
 </head>
 
 
@@ -1332,9 +1327,6 @@ if (
 <script src="mypage.js"></script>
 
 <script src="bottom-nav.js"></script>
-
-<script src="common-menu.js"></script>
-
 <!-- ========================================
      シェア完了・エラー表示制御
 ========================================= -->
@@ -1494,5 +1486,6 @@ document.addEventListener(
 <!-- ログアウト確認処理 -->
 <script src="logout-confirm.js"></script>
 
+    <script src="common-menu.js"></script>
 </body>
 </html>

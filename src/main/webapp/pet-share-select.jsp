@@ -55,6 +55,7 @@
         href="pet-share-select.css"
     >
 
+    <link rel="stylesheet" href="common-menu.css">
 </head>
 
 
@@ -594,6 +595,7 @@
 <script src="pet-share-select.js"></script>
 
 
+    <script src="common-menu.js"></script>
 </body>
 
 </html>
