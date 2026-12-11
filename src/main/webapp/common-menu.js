@@ -320,12 +320,17 @@ document.addEventListener("DOMContentLoaded", function () {
        ログアウト
     ================================================= */
 
-    const logoutButton =
-        document.getElementById("logoutButton");
+  const logoutButton = document.getElementById("logoutButton");
+
+if (logoutButton) {
 
     logoutButton.addEventListener("click", function () {
 
-        closeMenu();
+        sideMenu.classList.remove("show");
+        menuOverlay.classList.remove("show");
+
+        document.body.classList.remove("menu-open");
+        document.body.style.overflow = "";
 
         if (typeof window.showLogoutConfirm === "function") {
 
@@ -333,18 +338,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } else {
 
-            const result = confirm("ログアウトしますか？");
-
-            if (!result) {
-                return;
-            }
-
-            sessionStorage.clear();
-
-            window.location.href = "login.html";
+            console.error("showLogoutConfirm が見つかりません。");
 
         }
 
     });
+
+}
 
 });

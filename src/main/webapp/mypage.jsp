@@ -154,6 +154,10 @@ int likedPetCount = likedPets.size();
         rel="stylesheet"
         href="bottom-nav.css"
     >
+    <link
+    rel="stylesheet"
+    href="logout-confirm.css"
+>
 
 </head>
 
@@ -208,7 +212,8 @@ int likedPetCount = likedPets.size();
         type="button"
         id="backButton"
         class="back-button"
-        aria-label="ホームに戻る">
+        aria-label="ホームに戻る"
+    >
         ←
     </button>
 
@@ -218,31 +223,30 @@ int likedPetCount = likedPets.size();
         type="button"
         id="menuButton"
         class="menu-button"
-        aria-label="メニューを開く">
+        aria-label="メニューを開く"
+    >
         ☰
     </button>
 
 </header>
- <!-- ========================================
+   <!-- ========================================
      ハンバーガーメニュー
 ========================================= -->
 
-<!-- メニューを開いたときの背景 -->
 <div
     id="menuOverlay"
-    class="menu-overlay">
+    class="menu-overlay"
+>
 </div>
 
-
-<!-- サイドメニュー -->
 <aside
     id="sideMenu"
-    class="side-menu">
+    class="side-menu"
+>
 
-    <!-- メニューヘッダー -->
     <div class="side-menu-header">
 
-        <h2>
+        <h2 class="side-menu-title">
             メニュー
         </h2>
 
@@ -250,276 +254,114 @@ int likedPetCount = likedPets.size();
             type="button"
             id="closeMenuButton"
             class="close-menu-button"
-            aria-label="メニューを閉じる">
+            aria-label="メニューを閉じる"
+        >
             ×
         </button>
 
     </div>
 
-
-    <!-- ========================================
-         メニュー内容
-    ========================================= -->
-
     <div class="menu-content">
 
-
-        <!-- ====================================
-             アカウント
-        ===================================== -->
-
+        <!-- アカウント -->
         <div class="menu-section">
 
-            <h3>
-                アカウント
-            </h3>
+            <h3>アカウント</h3>
 
-
-            <!-- マイページ -->
-            <a
-                href="mypage.jsp"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    👤
-                </span>
-
-                <span>
-                    マイページ
-                </span>
-
+            <a href="mypage.jsp" class="menu-item">
+                <span class="menu-icon">👤</span>
+                <span>マイページ</span>
             </a>
 
-
-            <!-- プロフィール編集 -->
-            <a
-                href="profile-edit.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    ✏️
-                </span>
-
-                <span>
-                    プロフィール編集
-                </span>
-
+            <a href="profile-edit.html" class="menu-item">
+                <span class="menu-icon">✏️</span>
+                <span>プロフィール編集</span>
             </a>
 
-
-            <!-- 自分の投稿 -->
-            <a
-                href="my-posts.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    📋
-                </span>
-
-                <span>
-                    自分の投稿
-                </span>
-
+            <a href="my-posts.html" class="menu-item">
+                <span class="menu-icon">📋</span>
+                <span>自分の投稿</span>
             </a>
 
-
-            <!-- いいねしたペット -->
-            <a
-                href="likes.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    ❤️
-                </span>
-
-                <span>
-                    いいねしたペット
-                </span>
-
+            <a href="likes.html" class="menu-item">
+                <span class="menu-icon">❤️</span>
+                <span>いいねしたペット</span>
             </a>
 
         </div>
 
 
-        <!-- ====================================
-             ペットシェア
-        ===================================== -->
-
+        <!-- ペットシェア -->
         <div class="menu-section">
 
-            <h3>
-                ペットシェア
-            </h3>
+            <h3>ペットシェア</h3>
 
-
-            <!-- シェア履歴 -->
-            <a
-                href="share-history.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    🐾
-                </span>
-
-                <span>
-                    シェア履歴
-                </span>
-
+            <a href="share-history.html" class="menu-item">
+                <span class="menu-icon">🐾</span>
+                <span>シェア履歴</span>
             </a>
 
-
-            <!-- 申し込み状況 -->
-            <a
-                href="application-status.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    📅
-                </span>
-
-                <span>
-                    申し込み状況
-                </span>
-
+            <a href="application-status.html" class="menu-item">
+                <span class="menu-icon">📅</span>
+                <span>申し込み状況</span>
             </a>
 
-
-            <!-- チャット -->
             <a
                 href="coming-soon.html?feature=chat"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    💬
-                </span>
-
-                <span>
-                    チャット
-                </span>
-
+                class="menu-item"
+            >
+                <span class="menu-icon">💬</span>
+                <span>チャット</span>
             </a>
 
         </div>
 
 
-        <!-- ====================================
-             サポート
-        ===================================== -->
-
+        <!-- サポート -->
         <div class="menu-section">
 
-            <h3>
-                サポート
-            </h3>
+            <h3>サポート</h3>
 
-
-            <!-- よくある質問 -->
-            <a
-                href="faq.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    ❓
-                </span>
-
-                <span>
-                    よくある質問
-                </span>
-
+            <a href="faq.html" class="menu-item">
+                <span class="menu-icon">❓</span>
+                <span>よくある質問</span>
             </a>
 
-
-            <!-- 利用規約 -->
-            <a
-                href="terms.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    📖
-                </span>
-
-                <span>
-                    利用規約
-                </span>
-
+            <a href="terms.html" class="menu-item">
+                <span class="menu-icon">📖</span>
+                <span>利用規約</span>
             </a>
 
-
-            <!-- プライバシーポリシー -->
-            <a
-                href="privacy.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    🔒
-                </span>
-
-                <span>
-                    プライバシーポリシー
-                </span>
-
+            <a href="privacy.html" class="menu-item">
+                <span class="menu-icon">🔒</span>
+                <span>プライバシーポリシー</span>
             </a>
 
-
-            <!-- お問い合わせ -->
-            <a
-                href="contact.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    📩
-                </span>
-
-                <span>
-                    お問い合わせ
-                </span>
-
+            <a href="contact.html" class="menu-item">
+                <span class="menu-icon">📩</span>
+                <span>お問い合わせ</span>
             </a>
 
         </div>
 
 
-        <!-- ====================================
-             その他
-        ===================================== -->
-
+        <!-- その他 -->
         <div class="menu-section">
 
-            <h3>
-                その他
-            </h3>
+            <h3>その他</h3>
 
-
-            <!-- 設定 -->
-            <a
-                href="settings.html"
-                class="menu-item">
-
-                <span class="menu-icon">
-                    ⚙️
-                </span>
-
-                <span>
-                    設定
-                </span>
-
+            <a href="settings.html" class="menu-item">
+                <span class="menu-icon">⚙️</span>
+                <span>設定</span>
             </a>
 
-
-            <!-- ログアウト -->
             <button
                 type="button"
                 id="logoutButton"
-                class="menu-item menu-button-item">
-
-                <span class="menu-icon">
-                    🚪
-                </span>
-
-                <span>
-                    ログアウト
-                </span>
-
+                class="menu-item menu-button-item"
+            >
+                <span class="menu-icon">🚪</span>
+                <span>ログアウト</span>
             </button>
 
         </div>
@@ -1485,13 +1327,13 @@ if (
 
 
 
-<script src="mypage.js"></script>
+<script src="logout-confirm.js"></script>
 
-<script src="common-menu.js"></script>
+<script src="mypage.js"></script>
 
 <script src="bottom-nav.js"></script>
 
-
+<script src="common-menu.js"></script>
 
 <!-- ========================================
      シェア完了・エラー表示制御
@@ -1609,7 +1451,45 @@ document.addEventListener(
 
 </script>
 
+<!-- ========================================
+     ログアウト確認モーダル
+========================================= -->
 
+<div
+    id="logoutModal"
+    class="logout-modal-overlay"
+    style="display: none;"
+>
+
+    <div class="logout-modal">
+
+        <p class="logout-modal-message">
+            ログアウトしますか？
+        </p>
+
+        <div class="logout-modal-buttons">
+
+            <button
+                type="button"
+                id="logoutYesButton"
+                class="logout-modal-button logout-yes"
+            >
+                はい
+            </button>
+
+            <button
+                type="button"
+                id="logoutNoButton"
+                class="logout-modal-button logout-no"
+            >
+                いいえ
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 </body>
 
 </html>
