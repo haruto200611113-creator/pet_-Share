@@ -98,7 +98,7 @@
             href="pet-register.html"
             class="add-pet-button"
         >
-            ＋ ペットを追加する
+            ＋ ペットを登録する
         </a>
 
     </div>
