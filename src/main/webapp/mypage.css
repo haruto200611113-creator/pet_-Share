@@ -819,3 +819,56 @@ body {
         font-size: 19px;
     }
 }
+/* ========================================
+   Home共通デザイン：ハンバーガーボタン
+======================================== */
+
+.menu-button {
+    position: absolute;
+
+    right: 15px;
+    top: 50%;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translateY(-50%);
+
+    border: 1px solid #eadfd8;
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #5b4b43;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 10px rgba(121, 82, 58, .10);
+
+    transition:
+        transform .2s,
+        background .2s,
+        box-shadow .2s;
+}
+
+.menu-button:hover {
+    background: #fff8f4;
+
+    transform:
+        translateY(-50%) scale(1.05);
+
+    box-shadow:
+        0 5px 14px rgba(121, 82, 58, .15);
+}
+
+.menu-button:active {
+    transform:
+        translateY(-50%) scale(.95);
+}
