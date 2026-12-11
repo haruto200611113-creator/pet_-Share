@@ -1,578 +1,339 @@
 /* =====================================================
    Pet Share
    共通ハンバーガーメニュー
+   全ページ共通管理
 ===================================================== */
 
+document.addEventListener("DOMContentLoaded", function () {
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
+    /* ========================================
+       二重生成防止
+    ======================================== */
 
-
-        /* =================================================
-           すでにメニューが存在する場合
-        ================================================= */
-
-        if (
-            document.querySelector(".side-menu")
-        ) {
-
-            initializeMenu();
-
-            positionMenuButton();
-
-            return;
-        }
+    if (document.getElementById("sideMenu")) {
+        return;
+    }
 
 
-        /* =================================================
-           ハンバーガーボタン
-        ================================================= */
+    /* ========================================
+       ハンバーガーボタン生成
+    ======================================== */
 
-        const menuButton =
-            document.createElement("button");
+    const menuButton = document.createElement("button");
 
-        menuButton.type =
-            "button";
-
-        menuButton.className =
-            "menu-button";
-
-        menuButton.id =
-            "menuButton";
-
-        menuButton.setAttribute(
-            "aria-label",
-            "メニューを開く"
-        );
-
-        menuButton.innerHTML =
-            "☰";
+    menuButton.type = "button";
+    menuButton.id = "menuButton";
+    menuButton.className = "menu-button";
+    menuButton.setAttribute("aria-label", "メニューを開く");
+    menuButton.innerHTML = "☰";
 
 
-        /* =================================================
-           背景オーバーレイ
-        ================================================= */
+    /* ========================================
+       背景オーバーレイ生成
+    ======================================== */
 
-        const menuOverlay =
-            document.createElement("div");
+    const menuOverlay = document.createElement("div");
 
-        menuOverlay.className =
-            "menu-overlay";
-
-        menuOverlay.id =
-            "menuOverlay";
+    menuOverlay.id = "menuOverlay";
+    menuOverlay.className = "menu-overlay";
 
 
-        /* =================================================
-           サイドメニュー
-        ================================================= */
+    /* ========================================
+       サイドメニュー生成
+    ======================================== */
 
-        const sideMenu =
-            document.createElement("aside");
+    const sideMenu = document.createElement("aside");
 
-        sideMenu.className =
-            "side-menu";
-
-        sideMenu.id =
-            "sideMenu";
+    sideMenu.id = "sideMenu";
+    sideMenu.className = "side-menu";
 
 
-        /* =================================================
-           メニュー内容
-        ================================================= */
+    /* ========================================
+       メニュー内容
+    ======================================== */
 
-        sideMenu.innerHTML = `
+    sideMenu.innerHTML = `
 
-            <div class="side-menu-header">
+        <div class="side-menu-header">
 
-                <h2 class="side-menu-title">
-                    Pet Share
-                </h2>
+            <h2 class="side-menu-title">
+                メニュー
+            </h2>
+
+            <button
+                type="button"
+                id="closeMenuButton"
+                class="close-menu-button"
+                aria-label="メニューを閉じる">
+                ×
+            </button>
+
+        </div>
 
 
-                <button
-                    type="button"
-                    class="close-menu-button"
-                    id="closeMenuButton"
-                    aria-label="メニューを閉じる"
-                >
-                    ×
-                </button>
+        <div class="menu-content">
+
+
+            <!-- ====================================
+                 アカウント
+            ===================================== -->
+
+            <div class="menu-section">
+
+                <h3>アカウント</h3>
+
+                <a href="mypage.jsp" class="menu-item">
+                    <span class="menu-icon">👤</span>
+                    <span>マイページ</span>
+                </a>
+
+                <a href="profile-edit.html" class="menu-item">
+                    <span class="menu-icon">✏️</span>
+                    <span>プロフィール編集</span>
+                </a>
+
+                <a href="my-posts.html" class="menu-item">
+                    <span class="menu-icon">📋</span>
+                    <span>自分の投稿</span>
+                </a>
+
+                <a href="likes.html" class="menu-item">
+                    <span class="menu-icon">❤️</span>
+                    <span>いいねしたペット</span>
+                </a>
 
             </div>
 
 
-            <ul class="side-menu-list">
+            <!-- ====================================
+                 ペットシェア
+            ===================================== -->
 
-                <li>
-                    <a href="home.html">
+            <div class="menu-section">
 
-                        <span class="side-menu-icon">
-                            🏠
-                        </span>
+                <h3>ペットシェア</h3>
 
-                        ホーム
+                <a href="share-history.html" class="menu-item">
+                    <span class="menu-icon">🐾</span>
+                    <span>シェア履歴</span>
+                </a>
 
-                    </a>
-                </li>
+                <a href="application-status.html" class="menu-item">
+                    <span class="menu-icon">📅</span>
+                    <span>申し込み状況</span>
+                </a>
 
+                <a href="coming-soon.html?feature=chat" class="menu-item">
+                    <span class="menu-icon">💬</span>
+                    <span>チャット</span>
+                </a>
 
-                <li>
-                    <a href="mypage.jsp">
-
-                        <span class="side-menu-icon">
-                            👤
-                        </span>
-
-                        マイページ
-
-                    </a>
-                </li>
+            </div>
 
 
-                <li>
-                    <a href="profile-edit.html">
+            <!-- ====================================
+                 サポート
+            ===================================== -->
 
-                        <span class="side-menu-icon">
-                            ✏️
-                        </span>
+            <div class="menu-section">
 
-                        プロフィール編集
+                <h3>サポート</h3>
 
-                    </a>
-                </li>
+                <a href="faq.html" class="menu-item">
+                    <span class="menu-icon">❓</span>
+                    <span>よくある質問</span>
+                </a>
 
+                <a href="terms.html" class="menu-item">
+                    <span class="menu-icon">📖</span>
+                    <span>利用規約</span>
+                </a>
 
-                <li>
-                    <a href="settings.html">
+                <a href="privacy.html" class="menu-item">
+                    <span class="menu-icon">🔒</span>
+                    <span>プライバシーポリシー</span>
+                </a>
 
-                        <span class="side-menu-icon">
-                            ⚙️
-                        </span>
+                <a href="contact.html" class="menu-item">
+                    <span class="menu-icon">📩</span>
+                    <span>お問い合わせ</span>
+                </a>
 
-                        設定
-
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="contact.html">
-
-                        <span class="side-menu-icon">
-                            ✉️
-                        </span>
-
-                        お問い合わせ
-
-                    </a>
-                </li>
+            </div>
 
 
-                <li>
-                    <a href="faq.html">
+            <!-- ====================================
+                 その他
+            ===================================== -->
 
-                        <span class="side-menu-icon">
-                            ❓
-                        </span>
+            <div class="menu-section">
 
-                        よくある質問
+                <h3>その他</h3>
 
-                    </a>
-                </li>
+                <a href="settings.html" class="menu-item">
+                    <span class="menu-icon">⚙️</span>
+                    <span>設定</span>
+                </a>
 
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="menu-item menu-button-item">
 
-                <li>
-                    <button
-                        type="button"
-                        id="logoutButton"
-                    >
+                    <span class="menu-icon">🚪</span>
+                    <span>ログアウト</span>
 
-                        <span class="side-menu-icon">
-                            🚪
-                        </span>
+                </button>
 
-                        ログアウト
+            </div>
 
-                    </button>
-                </li>
+        </div>
 
-            </ul>
-
-        `;
+    `;
 
 
-        /* =================================================
-           HTMLへ追加
-        ================================================= */
+    /* ========================================
+       HTMLへ追加
+    ======================================== */
 
-        document.body.appendChild(
-            menuButton
-        );
-
-        document.body.appendChild(
-            menuOverlay
-        );
-
-        document.body.appendChild(
-            sideMenu
-        );
+    document.body.appendChild(menuOverlay);
+    document.body.appendChild(sideMenu);
 
 
-        /* =================================================
-           ハンバーガーボタンを
-           ページタイトルの横へ配置
-        ================================================= */
+    /* ========================================
+       ハンバーガーボタンの配置
+    ======================================== */
 
-        positionMenuButton();
+    const pageHeader = document.querySelector(
+        ".header, .page-header"
+    );
 
+    const pageTitle = document.querySelector("h1");
 
-        /* =================================================
-           イベント設定
-        ================================================= */
+    if (pageHeader && pageTitle) {
 
-        initializeMenu();
+        if (pageHeader.classList.contains("page-header")) {
 
-    }
-);
+            const wrapper = document.createElement("div");
 
+            wrapper.className = "page-title-with-menu";
 
-/* =====================================================
-   ページタイトル＋ハンバーガーを作成
-===================================================== */
+            pageHeader.insertBefore(wrapper, pageTitle);
 
-function positionMenuButton() {
+            wrapper.appendChild(pageTitle);
+            wrapper.appendChild(menuButton);
 
-    const menuButton =
-        document.getElementById(
-            "menuButton"
-        );
+        } else {
 
-
-    if (!menuButton) {
-        return;
-    }
-
-
-    /* ---------------------------------------------
-       すでに配置済みなら何もしない
-    --------------------------------------------- */
-
-    if (
-        document.querySelector(
-            ".page-title-with-menu"
-        )
-    ) {
-
-        const existingWrapper =
-            document.querySelector(
-                ".page-title-with-menu"
-            );
-
-        if (
-            !existingWrapper.contains(
-                menuButton
-            )
-        ) {
-
-            existingWrapper.appendChild(
-                menuButton
-            );
+            pageHeader.appendChild(menuButton);
 
         }
 
-        return;
+    } else {
+
+        document.body.appendChild(menuButton);
+
     }
 
 
-    /* ---------------------------------------------
-       ページ内の最初のh1を取得
-    --------------------------------------------- */
+    /* ========================================
+       現在のページを選択状態にする
+    ======================================== */
 
-    const pageTitle =
-        document.querySelector(
-            "h1"
-        );
+    const currentPage = location.pathname.split("/").pop();
 
+    sideMenu.querySelectorAll(".menu-item[href]").forEach(item => {
 
-    /*
-     * h1がないページでは何もしない
-     */
-    if (!pageTitle) {
-        return;
-    }
+        const linkPage = item.getAttribute("href").split("?")[0];
 
+        if (linkPage === currentPage) {
+            item.classList.add("active");
+        }
 
-    /* ---------------------------------------------
-       タイトル用ラッパーを作成
-    --------------------------------------------- */
-
-    const wrapper =
-        document.createElement(
-            "div"
-        );
-
-    wrapper.className =
-        "page-title-with-menu";
+    });
 
 
-    /* ---------------------------------------------
-       h1の親要素を取得
-    --------------------------------------------- */
+    /* ========================================
+       メニュー開閉
+    ======================================== */
 
-    const parent =
-        pageTitle.parentNode;
-
-
-    /* ---------------------------------------------
-       h1の前にラッパーを配置
-    --------------------------------------------- */
-
-    parent.insertBefore(
-        wrapper,
-        pageTitle
+    const closeMenuButton = document.getElementById(
+        "closeMenuButton"
     );
 
-
-    /* ---------------------------------------------
-       h1をラッパーへ移動
-    --------------------------------------------- */
-
-    wrapper.appendChild(
-        pageTitle
-    );
-
-
-    /* ---------------------------------------------
-       ハンバーガーをラッパーへ移動
-    --------------------------------------------- */
-
-    wrapper.appendChild(
-        menuButton
-    );
-
-}
-
-
-/* =====================================================
-   メニュー初期化
-===================================================== */
-
-function initializeMenu() {
-
-    const menuButton =
-        document.getElementById(
-            "menuButton"
-        );
-
-    const sideMenu =
-        document.getElementById(
-            "sideMenu"
-        );
-
-    const closeMenuButton =
-        document.getElementById(
-            "closeMenuButton"
-        );
-
-    const menuOverlay =
-        document.getElementById(
-            "menuOverlay"
-        );
-
-
-    /* =================================================
-       必要な要素がない場合
-    ================================================= */
-
-    if (
-        !menuButton ||
-        !sideMenu ||
-        !closeMenuButton ||
-        !menuOverlay
-    ) {
-
-        return;
-
-    }
-
-
-    /* =================================================
-       二重登録防止
-    ================================================= */
-
-    if (
-        menuButton.dataset.menuInitialized ===
-        "true"
-    ) {
-
-        return;
-
-    }
-
-
-    menuButton.dataset.menuInitialized =
-        "true";
-
-
-    /* =================================================
-       メニューを開く
-    ================================================= */
 
     function openMenu() {
 
-        sideMenu.classList.add(
-            "show"
-        );
+        sideMenu.classList.add("show");
+        menuOverlay.classList.add("show");
 
-        menuOverlay.classList.add(
-            "show"
-        );
-
-        document.body.classList.add(
-            "menu-open"
-        );
-
-        document.body.style.overflow =
-            "hidden";
+        document.body.classList.add("menu-open");
+        document.body.style.overflow = "hidden";
 
     }
 
-
-    /* =================================================
-       メニューを閉じる
-    ================================================= */
 
     function closeMenu() {
 
-        sideMenu.classList.remove(
-            "show"
-        );
+        sideMenu.classList.remove("show");
+        menuOverlay.classList.remove("show");
 
-        menuOverlay.classList.remove(
-            "show"
-        );
-
-        document.body.classList.remove(
-            "menu-open"
-        );
-
-        document.body.style.overflow =
-            "";
+        document.body.classList.remove("menu-open");
+        document.body.style.overflow = "";
 
     }
 
 
-    /* =================================================
-       ☰ボタン
-    ================================================= */
+    /* ========================================
+       ボタン操作
+    ======================================== */
 
-    menuButton.addEventListener(
-        "click",
-        function () {
+    menuButton.addEventListener("click", openMenu);
 
-            openMenu();
+    closeMenuButton.addEventListener("click", closeMenu);
 
-        }
-    );
+    menuOverlay.addEventListener("click", closeMenu);
 
 
-    /* =================================================
-       ×ボタン
-    ================================================= */
-
-    closeMenuButton.addEventListener(
-        "click",
-        function () {
-
-            closeMenu();
-
-        }
-    );
-
-
-    /* =================================================
-       背景クリック
-    ================================================= */
-
-    menuOverlay.addEventListener(
-        "click",
-        function () {
-
-            closeMenu();
-
-        }
-    );
-
-
-    /* =================================================
+    /* ========================================
        ESCキー
-    ================================================= */
+    ======================================== */
 
-    document.addEventListener(
-        "keydown",
-        function (event) {
+    document.addEventListener("keydown", function (event) {
 
-            if (
-                event.key === "Escape"
-            ) {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
 
-                closeMenu();
+    });
 
-            }
+
+    /* ========================================
+       ログアウト
+    ======================================== */
+
+    const logoutButton = document.getElementById("logoutButton");
+
+    logoutButton.addEventListener("click", function () {
+
+        if (typeof window.showLogoutConfirm === "function") {
+
+            window.showLogoutConfirm();
+
+            return;
 
         }
-    );
 
+        const result = confirm("ログアウトしますか？");
 
-    /* =================================================
-       ログアウト
-    ================================================= */
+        if (!result) {
+            return;
+        }
 
-    const logoutButton =
-        document.getElementById(
-            "logoutButton"
-        );
+        sessionStorage.clear();
 
+        window.location.href = "login.html";
 
-    if (logoutButton) {
+    });
 
-        logoutButton.addEventListener(
-            "click",
-            function () {
-
-                if (
-                    typeof window.showLogoutConfirm ===
-                    "function"
-                ) {
-
-                    window.showLogoutConfirm();
-
-                } else {
-
-                    const result =
-                        confirm(
-                            "ログアウトしますか？"
-                        );
-
-
-                    if (!result) {
-                        return;
-                    }
-
-
-                    sessionStorage.clear();
-
-
-                    window.location.href =
-                        "login.html";
-
-                }
-
-            }
-        );
-
-    }
-
-}
+});
