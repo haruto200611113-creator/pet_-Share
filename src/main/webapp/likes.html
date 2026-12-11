@@ -10,19 +10,20 @@
     <!-- いいね一覧CSS -->
     <link rel="stylesheet" href="likes.css">
 
-    <!-- 共通下部ナビゲーションCSS -->
-    <link rel="stylesheet" href="bottom-nav.css">
-
     <!-- 共通ハンバーガーメニューCSS -->
     <link rel="stylesheet" href="common-menu.css">
 
+    <!-- 共通下部ナビゲーションCSS -->
+    <link rel="stylesheet" href="bottom-nav.css">
+
 </head>
+
 
 <body>
 
-    <!-- =========================
+    <!-- ========================================
          ヘッダー
-    ========================== -->
+    ======================================== -->
 
     <header class="page-header">
 
@@ -33,9 +34,167 @@
     </header>
 
 
-    <!-- =========================
+    <!-- ========================================
+         ハンバーガーメニューボタン
+    ======================================== -->
+
+    <button
+        type="button"
+        id="menuButton"
+        class="menu-button"
+        aria-label="メニューを開く">
+        ☰
+    </button>
+
+
+    <!-- 背景オーバーレイ -->
+
+    <div
+        id="menuOverlay"
+        class="menu-overlay">
+    </div>
+
+
+    <!-- ========================================
+         共通サイドメニュー
+    ======================================== -->
+
+    <aside
+        id="sideMenu"
+        class="side-menu">
+
+        <div class="side-menu-header">
+
+            <h2 class="side-menu-title">
+                メニュー
+            </h2>
+
+            <button
+                type="button"
+                id="closeMenuButton"
+                class="close-menu-button"
+                aria-label="メニューを閉じる">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="menu-content">
+
+            <!-- アカウント -->
+
+            <div class="menu-section">
+
+                <h3>アカウント</h3>
+
+                <a href="mypage.jsp" class="menu-item">
+                    <span class="menu-icon">👤</span>
+                    <span>マイページ</span>
+                </a>
+
+                <a href="profile-edit.html" class="menu-item">
+                    <span class="menu-icon">✏️</span>
+                    <span>プロフィール編集</span>
+                </a>
+
+                <a href="my-posts.html" class="menu-item">
+                    <span class="menu-icon">📋</span>
+                    <span>自分の投稿</span>
+                </a>
+
+                <a href="likes.html" class="menu-item active">
+                    <span class="menu-icon">❤️</span>
+                    <span>いいねしたペット</span>
+                </a>
+
+            </div>
+
+
+            <!-- ペットシェア -->
+
+            <div class="menu-section">
+
+                <h3>ペットシェア</h3>
+
+                <a href="share-history.html" class="menu-item">
+                    <span class="menu-icon">🐾</span>
+                    <span>シェア履歴</span>
+                </a>
+
+                <a href="application-status.html" class="menu-item">
+                    <span class="menu-icon">📅</span>
+                    <span>申し込み状況</span>
+                </a>
+
+                <a href="chat.html" class="menu-item">
+                    <span class="menu-icon">💬</span>
+                    <span>チャット</span>
+                </a>
+
+            </div>
+
+
+            <!-- サポート -->
+
+            <div class="menu-section">
+
+                <h3>サポート</h3>
+
+                <a href="faq.html" class="menu-item">
+                    <span class="menu-icon">❓</span>
+                    <span>よくある質問</span>
+                </a>
+
+                <a href="terms.html" class="menu-item">
+                    <span class="menu-icon">📖</span>
+                    <span>利用規約</span>
+                </a>
+
+                <a href="privacy.html" class="menu-item">
+                    <span class="menu-icon">🔒</span>
+                    <span>プライバシーポリシー</span>
+                </a>
+
+                <a href="contact.html" class="menu-item">
+                    <span class="menu-icon">📩</span>
+                    <span>お問い合わせ</span>
+                </a>
+
+            </div>
+
+
+            <!-- その他 -->
+
+            <div class="menu-section">
+
+                <h3>その他</h3>
+
+                <a href="settings.html" class="menu-item">
+                    <span class="menu-icon">⚙️</span>
+                    <span>設定</span>
+                </a>
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="menu-item menu-button-item">
+
+                    <span class="menu-icon">🚪</span>
+                    <span>ログアウト</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ========================================
          メイン
-    ========================== -->
+    ======================================== -->
 
     <main class="main-content">
 
@@ -63,9 +222,9 @@
     </main>
 
 
-    <!-- =========================
+    <!-- ========================================
          JavaScript
-    ========================== -->
+    ======================================== -->
 
     <!-- 共通下部ナビゲーション -->
     <script src="bottom-nav.js"></script>
