@@ -780,45 +780,7 @@ int likedPetCount = likedPets.size();
 
     <div class="status-grid">
 
-
-        <!-- 自分の投稿 -->
-
-        <a
-            href="my-posts.html"
-            class="status-card"
-        >
-
-            <span class="status-icon">
-                🐶
-            </span>
-
-
-            <div>
-
-                <span class="status-label">
-                    自分の投稿
-                </span>
-
-                <strong id="postCount">
-                    0
-                </strong>
-
-                <span class="unit">
-                    件
-                </span>
-
-            </div>
-
-
-            <span class="arrow">
-                ›
-            </span>
-
-        </a>
-
-
-
-        <!-- いいね -->
+<!-- いいね -->
 
         <a
             href="likes.html"
@@ -917,46 +879,7 @@ int likedPetCount = likedPets.size();
 
         </a>
 
-
-
-        <!-- 申し込み状況 -->
-
-        <a
-            href="application-status.html"
-            class="status-card"
-        >
-
-            <span class="status-icon">
-                📝
-            </span>
-
-
-            <div>
-
-                <span class="status-label">
-                    申し込み状況
-                </span>
-
-                <strong id="applicationCount">
-                    0
-                </strong>
-
-                <span class="unit">
-                    件
-                </span>
-
-            </div>
-
-
-            <span class="arrow">
-                ›
-            </span>
-
-        </a>
-
-
-
-        <!-- ペットをシェアする -->
+<!-- ペットをシェアする -->
 
         <a
             href="pet-share-select.jsp"

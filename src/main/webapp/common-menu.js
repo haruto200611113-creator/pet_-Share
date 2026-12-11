@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             <div class="menu-section">
                 <h3>ペットシェア</h3>
-                <a href="pet-share.html" class="menu-item">
+                <a href="pet-share-select.jsp" class="menu-item">
                     <span class="menu-icon">🐾</span><span>ペットをシェアする</span>
                 </a>
                 <a href="share-request-my-list.html" class="menu-item">
@@ -159,9 +159,80 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     /* -----------------------------------------------
+       共通ログアウト確認モーダル
+       個別画面に専用モーダルがない場合も、
+       window.confirm ではなく同じデザインを表示する
+    ----------------------------------------------- */
+    function showCommonLogoutModal() {
+        let modal = document.getElementById("commonLogoutModal");
+
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "commonLogoutModal";
+            modal.innerHTML = `
+                <div class="common-logout-dialog" role="dialog" aria-modal="true" aria-labelledby="commonLogoutMessage">
+                    <p id="commonLogoutMessage">ログアウトしますか？</p>
+                    <div class="common-logout-actions">
+                        <button type="button" id="commonLogoutYes">はい</button>
+                        <button type="button" id="commonLogoutNo">いいえ</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            const style = document.createElement("style");
+            style.id = "commonLogoutModalStyle";
+            style.textContent = `
+                #commonLogoutModal {
+                    position: fixed; inset: 0; z-index: 10010;
+                    display: none; align-items: center; justify-content: center;
+                    padding: 20px; background: rgba(0,0,0,.38);
+                }
+                #commonLogoutModal .common-logout-dialog {
+                    box-sizing: border-box; width: min(100%, 400px);
+                    padding: 32px 28px; border-radius: 16px;
+                    background: #fff; text-align: center;
+                    box-shadow: 0 6px 25px rgba(0,0,0,.18);
+                    animation: commonLogoutFade .2s ease;
+                }
+                #commonLogoutMessage {
+                    margin: 0 0 28px; color: #4b3b33;
+                    font-size: 20px; font-weight: 600;
+                }
+                .common-logout-actions { display: flex; gap: 12px; justify-content: center; }
+                .common-logout-actions button {
+                    width: 130px; height: 46px; border: 0; border-radius: 10px;
+                    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+                }
+                #commonLogoutYes { background: #eb9a6d; color: #fff; }
+                #commonLogoutNo { background: #eee8e3; color: #4b3b33; }
+                @keyframes commonLogoutFade {
+                    from { opacity: 0; transform: scale(.95); }
+                    to { opacity: 1; transform: scale(1); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            document.getElementById("commonLogoutYes").addEventListener("click", function () {
+                sessionStorage.clear();
+                window.location.href = "login.html";
+            });
+            document.getElementById("commonLogoutNo").addEventListener("click", function () {
+                modal.style.display = "none";
+            });
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) modal.style.display = "none";
+            });
+        }
+
+        modal.style.display = "flex";
+        document.getElementById("commonLogoutNo").focus();
+    }
+
+    /* -----------------------------------------------
        ログアウト
-       確認モーダルがある画面ではそれを使用し、
-       ない画面では標準確認ダイアログを使用
+       既存の専用モーダルがある画面はそれを利用し、
+       ない画面は共通モーダルを生成して表示
     ----------------------------------------------- */
     const logoutButton = document.getElementById("logoutButton");
 
@@ -171,12 +242,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (typeof window.showLogoutConfirm === "function") {
                 window.showLogoutConfirm();
-                return;
-            }
-
-            if (window.confirm("ログアウトしますか？")) {
-                sessionStorage.clear();
-                window.location.href = "login.html";
+            } else {
+                showCommonLogoutModal();
             }
         });
     }
