@@ -460,3 +460,108 @@ body.menu-open .side-menu {
         font-size: 13px;
     }
 }
+/* =====================================================
+   Pet Share 共通メニュー
+   menu-content形式対応
+===================================================== */
+
+.menu-content {
+    padding: 8px 0 35px;
+}
+
+.menu-section {
+    padding: 15px 16px 17px;
+}
+
+.menu-section + .menu-section {
+    border-top: 1px solid #eee3dc;
+}
+
+.menu-section h3 {
+    margin: 0 0 10px;
+    padding-left: 5px;
+    color: #b18a76;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.menu-item {
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 13px;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    color: #5b4b43;
+    text-decoration: none;
+    text-align: left;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+.menu-item:hover {
+    background: #fff6f1;
+    color: #d8895d;
+}
+
+.menu-item:active {
+    transform: scale(.98);
+}
+
+.menu-icon {
+    width: 30px;
+    min-width: 30px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+}
+
+.menu-button-item {
+    appearance: none;
+}
+
+.side-menu-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    justify-content: space-between;
+    background: rgba(255, 250, 247, .97);
+    backdrop-filter: blur(10px);
+}
+
+.side-menu-header h2 {
+    margin: 0;
+    color: #4b3b33;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.side-menu {
+    width: min(370px, 88%);
+    height: 100dvh;
+    box-shadow: -10px 0 35px rgba(45, 35, 30, .18);
+}
+
+.menu-overlay {
+    background: rgba(45, 35, 30, .42);
+    backdrop-filter: blur(2px);
+}
+
+.close-menu-button {
+    border: 1px solid #eadfd8;
+    border-radius: 50%;
+    background: #fff;
+    transition: .2s;
+}
+
+.close-menu-button:hover {
+    background: #fff8f4;
+    transform: rotate(90deg);
+}
