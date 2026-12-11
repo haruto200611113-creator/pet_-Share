@@ -1327,7 +1327,7 @@ if (
 
 
 
-<script src="logout-confirm.js"></script>
+
 
 <script src="mypage.js"></script>
 
@@ -1490,6 +1490,9 @@ document.addEventListener(
     </div>
 
 </div>
-</body>
 
+<!-- ログアウト確認処理 -->
+<script src="logout-confirm.js"></script>
+
+</body>
 </html>
