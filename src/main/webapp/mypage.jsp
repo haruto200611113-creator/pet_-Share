@@ -843,11 +843,10 @@ int likedPetCount = likedPets.size();
 
         <!-- シェア履歴 -->
 
-        <a
-            href="share-history.html"
-            class="status-card"
-        >
-
+       <a
+    href="coming-soon.html?feature=share-history"
+    class="status-card"
+>
             <span class="status-icon">
                 📅
             </span>
@@ -902,7 +901,7 @@ int likedPetCount = likedPets.size();
 
 
             <span class="arrow">
-                >
+                ›
             </span>
 
         </a>
@@ -935,7 +934,7 @@ int likedPetCount = likedPets.size();
 
 
             <span class="arrow">
-                >
+                ›
             </span>
 
         </a>
@@ -968,7 +967,7 @@ int likedPetCount = likedPets.size();
 
 
             <span class="arrow">
-                >
+                ›
             </span>
 
         </a>
