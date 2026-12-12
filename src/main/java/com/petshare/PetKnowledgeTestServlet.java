@@ -63,7 +63,7 @@ public class PetKnowledgeTestServlet
 
         List<PetKnowledgeQuestion> questions = dao.getRandomQuestions();
 
-        if (questions.size() < 30) {
+        if (questions.size() < 10) {
 
             response.sendError(
                     HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
@@ -183,7 +183,7 @@ public class PetKnowledgeTestServlet
         List<PetKnowledgeQuestion> questions = (List<PetKnowledgeQuestion>) session.getAttribute(QUESTIONS);
 
         if (questions == null
-                || questions.size() != 30) {
+                || questions.size() != 10) {
 
             response.sendError(
                     HttpServletResponse.SC_BAD_REQUEST,

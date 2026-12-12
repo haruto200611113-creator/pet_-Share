@@ -26,7 +26,7 @@ public class PetKnowledgeQuestionDAO {
 
 
     /**
-     * DBからランダムに30問取得する
+     * DBからランダムに10問取得する
      */
     public List<PetKnowledgeQuestion> getRandomQuestions() {
 
@@ -40,7 +40,7 @@ public class PetKnowledgeQuestionDAO {
                 + "FROM pet_knowledge_questions "
                 + "WHERE is_active = TRUE "
                 + "ORDER BY RAND() "
-                + "LIMIT 30";
+                + "LIMIT 10";
 
         try {
 

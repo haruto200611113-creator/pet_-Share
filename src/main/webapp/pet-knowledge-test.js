@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             if (
-                questions.length !== 30
+                questions.length !== 10
             ) {
 
                 throw new Error(
@@ -603,7 +603,7 @@ console.log("選択肢:", question.choices);
 
 
         scoreElement.textContent =
-            score + " / 30";
+            score + " / 10";
 
 
         // ==============================
